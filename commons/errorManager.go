@@ -39,6 +39,7 @@ type ErrorSystem struct {
 const (
 	ErrorK8sObjectnotSupported errorManager = iota
 	ErrorGeneric
+	ErrorUnkownSrc
 )
 
 func (k8s errorManager) BuildMsgError(params ...any) ErrorSystem {
@@ -49,7 +50,12 @@ func (k8s errorManager) BuildMsgError(params ...any) ErrorSystem {
 
 	case ErrorK8sObjectnotSupported:
 		errorSystem = ErrorSystem{1, fmt.Sprintf("the k8s object %s is not supported", params[0])}
-	
+	case ErrorUnkownSrc:
+		errorSystem = ErrorSystem{2, fmt.Sprintf("the src %s is not supported", params[0])}
+	case ErrorGeneric:
+		errorSystem = ErrorSystem{3, fmt.Sprintf("error: %s", params[0])}
+	default:
+		errorSystem = ErrorSystem{999, "unknown error"}
 	}
 
 	errorSystem.errorMsg = fmt.Sprintf("error msg: %s\nerror code: %d", errorSystem.errorMsg, errorSystem.errorCode)
