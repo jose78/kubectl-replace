@@ -1,4 +1,4 @@
-APP_NAME := kubectl-alias
+APP_NAME := kubectl-replace
 VERSION  := $(shell cat VERSION)
 BUILD_DIR := dist
 LDFLAGS := -X main.Version=$(VERSION) -s -w
